@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import React from 'react';
 import {
   SafeAreaView,
@@ -27,7 +28,9 @@ export default function App() {
           <Text style={styles.actionButtonText}>Add Reminder</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.actionButton}>
+        <TouchableOpacity 
+          style={styles.actionButton}
+          onPress={() => router.push('/quick-note')}
           <Text style={styles.actionButtonText}>Quick Note</Text>
         </TouchableOpacity>
       </View>
