@@ -35,7 +35,7 @@ export default function App() {
       {/* Main Dashboard Grid */}
       <View style={styles.gridRow}>
         {/* Today */}
-        <View style={[styles.card, styles.halfCard]}>
+        <View style={[styles.card, styles.halfCard, styles.todayCard]}>
           <Text style={styles.cardTitle}>Today</Text>
           <View style={styles.cardDivider} />
           <Text style={styles.listItem}>• Buy diapers</Text>
@@ -130,10 +130,10 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F2ED',
+    backgroundColor: '#F8F6F2',
+    paddingTop: 16,
     paddingHorizontal: 20,
-    paddingTop: 10,
-  },
+},
 
   topBar: {
     flexDirection: 'row',
@@ -155,10 +155,10 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontSize: 30,
-    fontWeight: '700',
-    color: '#1E1A17',
-    letterSpacing: 0.3,
+    fontSize: 28,
+    fontWeight: '600',
+    color: '#241E19',
+    letterSpacing: 0.4,
   },
 
   topBarSpacer: {
@@ -173,34 +173,35 @@ const styles = StyleSheet.create({
 
   actionButton: {
     flex: 1,
-    backgroundColor: '#D8C4AA',
-    paddingVertical: 16,
-    borderRadius: 22,
+    backgroundColor: '#E3D3BE',
+    paddingVertical: 14,
+    borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 12,
+    marginRight: 10,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.05,
-    shadowRadius: 3,
-    elevation: 2,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 3,
   },
 
   actionButtonText: {
-    fontSize: 17,
+    fontSize: 15,
     fontWeight: '600',
-    color: '#2F251C',
+    color: '#3A312A',
+    letterSpacing: 0.2,
   },
 
   gridRow: {
     flexDirection: 'row',
-    marginBottom: 18,
+    marginBottom: 12,
   },
 
   halfCard: {
     flex: 1,
-    marginRight: 12,
-    minHeight: 190,
+    marginRight: 10,
+    minHeight: 170,
   },
 
   noRightMargin: {
@@ -208,32 +209,34 @@ const styles = StyleSheet.create({
   },
 
   card: {
-    backgroundColor: '#FFFCF8',
-    borderRadius: 26,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 24,
     padding: 18,
+    marginBottom: 16,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.06,
-    shadowRadius: 6,
-    elevation: 3,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 4,
   },
 
   cardTitle: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: '#211B16',
-    marginBottom: 8,
+    fontSize: 20,
+    fontWeight: '600',
+    color: '#2E261F',
+    marginBottom: 10,
+    letterSpacing: 0.2
   },
 
   cardDivider: {
     height: 1,
-    backgroundColor: '#E9DED2',
+    backgroundColor: '#EFE5DA',
     marginBottom: 12,
   },
 
   listItem: {
-    fontSize: 16,
-    color: '#3A312A',
+    fontSize: 15,
+    color: '#5B4F45',
     marginBottom: 10,
     lineHeight: 22,
   },
@@ -299,18 +302,18 @@ const styles = StyleSheet.create({
   voiceButton: {
     position: 'absolute',
     right: 24,
-    bottom: 36,
-    width: 88,
-    height: 88,
-    borderRadius: 44,
+    bottom: 32,
+    width: 75,
+    height: 75,
+    borderRadius: 38,
     backgroundColor: '#CBB190',
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.12,
-    shadowRadius: 8,
-    elevation: 5,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.15,
+    shadowRadius: 10,
+    elevation: 6,
   },
 
   voiceButtonText: {
@@ -318,5 +321,11 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#2E241B',
   },
+  
+  todayCard: {
+    padding: 22,
+    borderWidth: 1,
+    borderColor: '#F0E6DC',
+},
 });
 
