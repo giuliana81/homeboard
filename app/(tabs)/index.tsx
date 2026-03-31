@@ -1,5 +1,6 @@
+import { addNote } from '../data/notes';
 import { router } from 'expo-router';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   SafeAreaView,
   StyleSheet,
@@ -9,6 +10,14 @@ import {
 } from 'react-native';
 
 export default function App() {
+  const [savedNotes, setSavedNotes] = useState<string[]>([]);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      setSavedNotes(getNotes());
+    }, [])
+  );
+  
   return (
     <SafeAreaView style={styles.container}>
       {/* Top Bar */}
@@ -33,6 +42,18 @@ export default function App() {
           onPress={() => router.push('/quick-note')}
           <Text style={styles.actionButtonText}>Quick Note</Text>
         </TouchableOpacity>
+      
+        <TouchableOpacity
+          style={styles.saveButton}
+          onPress={() => {
+            addNote(note);
+            setNote('');
+            router.back();
+          }}
+        >
+          <Text style={styles.saveButtonText}>Save Note</Text>
+        </TouchableOpacity>
+      
       </View>
 
       {/* Main Dashboard Grid */}
@@ -41,9 +62,15 @@ export default function App() {
         <View style={[styles.card, styles.halfCard, styles.todayCard]}>
           <Text style={styles.cardTitle}>Today</Text>
           <View style={styles.cardDivider} />
-          <Text style={styles.listItem}>• Buy diapers</Text>
-          <Text style={styles.listItem}>• Call mom</Text>
-          <Text style={styles.listItem}>• Dinner at 6</Text>
+         {savedNotes.length === 0 ? (
+            <Text style={styles.listItem}>• No notes yet</Text>
+          ) : (
+            savedNotes.slice(0, 3).map((item, index) => (
+              <Text key={index} style={styles.listItem}>
+                • {item}
+              </Text>
+            ))
+          )}
         </View>
 
         {/* Calendar */}
