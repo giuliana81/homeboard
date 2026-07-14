@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import React, { useState } from 'react';
 import {
   SafeAreaView,
@@ -7,7 +8,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { router } from 'expo-router';
+import { addNote } from './data/notes';
 
 export default function QuickNoteScreen() {
   const [note, setNote] = useState('');
@@ -40,7 +41,14 @@ export default function QuickNoteScreen() {
       </View>
 
       {/* Save Button */}
-      <TouchableOpacity style={styles.saveButton}>
+      <TouchableOpacity
+        style={styles.saveButton}
+        onPress={() => {
+          addNote(note);
+          setNote('');
+          router.back();
+        }}
+      >
         <Text style={styles.saveButtonText}>Save Note</Text>
       </TouchableOpacity>
     </SafeAreaView>
